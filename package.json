@@ -1,0 +1,25 @@
+{
+  "name": "xiaoke-30s-editor",
+  "version": "1.0.0",
+  "description": "Remotion replica of 小克 30 秒剪完一条片 · 手绘剪辑软件小剧场",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "render": "remotion render src/index.ts XiaoKeEditor out/video.mp4 --codec=h264 --crf=18",
+    "still": "remotion still src/index.ts XiaoKeEditor",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.438",
+    "@remotion/google-fonts": "4.0.438",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.438"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}
