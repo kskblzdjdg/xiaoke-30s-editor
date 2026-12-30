@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
 import {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
@@ -565,6 +565,9 @@ export const XiaoKeEditor: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.paper, overflow: 'hidden' }}>
+      {/* Procedural upbeat BGM + frame-exact cartoon SFX */}
+      <Audio src={staticFile('soundtrack.mp3')} volume={1} />
+
       {/* Camera-transformed editor stage */}
       <div
         style={{

@@ -18,11 +18,16 @@ A standalone Remotion (`4.0.438`) recreation of the 30-second hand-drawn cartoon
 
 - [Remotion 4.0.438](https://www.remotion.dev/) + React 19 + TypeScript
 - Pure procedural SVG + CSS animations (no external image or video assets required)
+- Original procedural soundtrack (`public/soundtrack.mp3`, generated deterministically via `scripts/generate_audio.py`) with 120 BPM lo-fi cartoon BGM and frame-exact SFX synced across all 9 acts
 - Deterministic seeded pseudo-random particles and waveforms
 
 ## Project Structure
 
 ```text
+public/
+└── soundtrack.mp3           # Original procedural BGM + frame-synced SFX (30.0s, 192 kbps MP3)
+scripts/
+└── generate_audio.py        # Deterministic numpy + ffmpeg soundtrack generator
 src/
 ├── index.ts                 # Remotion entry point
 ├── Root.tsx                 # Composition registration (XiaoKeEditor, 1920x1080, 30fps, 900f)
@@ -49,7 +54,10 @@ npm run typecheck
 # Open interactive Remotion Studio preview
 npm run dev
 
-# Render 1080p MP4 to out/video.mp4
+# (Optional) Regenerate public/soundtrack.mp3 from scratch
+python scripts/generate_audio.py
+
+# Render 1080p MP4 to out/video.mp4 (with audio)
 npm run render
 
 # Render a single frame still (example: frame 895)
